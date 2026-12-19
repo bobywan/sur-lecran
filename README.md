@@ -22,7 +22,7 @@ React 19 est requis.
 import { HomeScreenBanner } from "sur-lecran";
 
 export function InstallHint() {
-  return <HomeScreenBanner appName="Cookezy" />;
+  return <HomeScreenBanner appName="MonApp" />;
 }
 ```
 
@@ -35,7 +35,7 @@ Le bandeau apparaît en bas de l’écran sur iPhone et Android, tant que la pag
 ```ts
 import { getHomeScreenGuide } from "sur-lecran";
 
-const guide = getHomeScreenGuide({ appName: "Cookezy" });
+const guide = getHomeScreenGuide({ appName: "MonApp" });
 
 if (guide.shouldExplain) {
   console.log(guide.title, guide.steps);

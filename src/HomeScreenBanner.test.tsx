@@ -18,10 +18,10 @@ afterEach(() => {
 describe("HomeScreenBanner", () => {
   it("affiche les étapes iPhone", async () => {
     setUserAgent(IPHONE_SAFARI);
-    render(<HomeScreenBanner appName="Cookezy" />);
+    render(<HomeScreenBanner appName="MonApp" />);
     expect(
       await screen.findByRole("heading", {
-        name: "Ajouter Cookezy à l’écran d’accueil",
+        name: "Ajouter MonApp à l’écran d’accueil",
       }),
     ).toBeTruthy();
     expect(screen.getByText(/Sur l’écran d’accueil/)).toBeTruthy();
@@ -29,7 +29,7 @@ describe("HomeScreenBanner", () => {
 
   it("reste caché sur ordinateur", async () => {
     setUserAgent(DESKTOP_CHROME);
-    render(<HomeScreenBanner appName="Cookezy" />);
+    render(<HomeScreenBanner appName="MonApp" />);
     await expect(
       screen.findByRole("heading", {}, { timeout: 300 }),
     ).rejects.toThrow();
@@ -40,7 +40,7 @@ describe("HomeScreenBanner", () => {
     const onDismiss = vi.fn();
     render(
       <HomeScreenBanner
-        appName="Cookezy"
+        appName="MonApp"
         onDismiss={onDismiss}
         storageKey="sur-lecran:test"
       />,

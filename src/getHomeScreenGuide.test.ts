@@ -41,12 +41,12 @@ describe("getHomeScreenGuide", () => {
     });
   });
 
-  it("cite Cookezy dans le titre", () => {
+  it("cite MonApp dans le titre", () => {
     const guide = getHomeScreenGuide({
-      appName: "Cookezy",
+      appName: "MonApp",
       userAgent: IPHONE_SAFARI,
     });
-    expect(guide.title).toBe("Ajouter Cookezy à l’écran d’accueil");
+    expect(guide.title).toBe("Ajouter MonApp à l’écran d’accueil");
   });
 
   it("dit l’application quand le nom manque", () => {
@@ -57,7 +57,7 @@ describe("getHomeScreenGuide", () => {
 
   it("explique Safari sur iPhone", () => {
     const guide = getHomeScreenGuide({
-      appName: "Cookezy",
+      appName: "MonApp",
       userAgent: IPHONE_SAFARI,
     });
     expect(guide.platform).toBe("ios");
@@ -138,14 +138,14 @@ describe("getHomeScreenGuide", () => {
 
   it("ne propose pas d’explication sur ordinateur", () => {
     const guide = getHomeScreenGuide({
-      appName: "Cookezy",
+      appName: "MonApp",
       userAgent: DESKTOP_CHROME,
     });
     expect(guide.platform).toBe("desktop");
     expect(guide.shouldExplain).toBe(false);
     expect(guide.steps).toEqual([]);
     expect(guide.intro).toBe(
-      "Ouvre cette page sur ton téléphone pour ajouter Cookezy à l’écran d’accueil.",
+      "Ouvre cette page sur ton téléphone pour ajouter MonApp à l’écran d’accueil.",
     );
   });
 
@@ -164,12 +164,12 @@ describe("getHomeScreenGuide", () => {
 
   it("sait quand la page est déjà ouverte depuis l’icône", () => {
     const byDisplayMode = getHomeScreenGuide({
-      appName: "Cookezy",
+      appName: "MonApp",
       userAgent: IPHONE_SAFARI,
       displayMode: "standalone",
     });
     const byStandalone = getHomeScreenGuide({
-      appName: "Cookezy",
+      appName: "MonApp",
       userAgent: ANDROID_CHROME,
       standalone: true,
     });
@@ -178,7 +178,7 @@ describe("getHomeScreenGuide", () => {
       expect(guide.alreadyOnHomeScreen).toBe(true);
       expect(guide.shouldExplain).toBe(false);
       expect(guide.steps).toEqual([]);
-      expect(guide.intro).toBe("Cookezy est déjà sur l’écran d’accueil.");
+      expect(guide.intro).toBe("MonApp est déjà sur l’écran d’accueil.");
     }
   });
 });
