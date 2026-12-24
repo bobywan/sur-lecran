@@ -1,0 +1,57 @@
+name: release
+
+# One run per push on main: checks first, then tag the release and publish its GitHub release (scripts/release.js).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ci:
+    name: Tests & types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  # Tags vX.Y.Z and GitHub releases from the commit types merged into main (scripts/release.js).
+  # Same workflow as ci, after it: one workflow per push on main (regles/node.md, règle 4).
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    # Never cancelled: a release must never stop half-way.
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      # Tip of main, not the pushed commit: two close merges run one after the other, and the second must see the first's tags.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Tag and publish releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tags="$(node scripts/release.js --tag --push | sed -n 's/^tag \(v[0-9.]*\) .*/\1/p')"
+          for tag in ${tags}; do
+            node scripts/release.js --notes "${tag}" > "${RUNNER_TEMP}/notes.md"
+            gh release create "${tag}" --verify-tag --title "${tag}" --notes-file "${RUNNER_TEMP}/notes.md"
+          done
