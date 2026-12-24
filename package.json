@@ -17,7 +17,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build": "tsc",
-    "release:plan": "node scripts/release.js"
+    "release:plan": "node scripts/release.js",
+    "test:release": "node --test scripts/release.check.mjs"
   },
   "peerDependencies": {
     "react": ">=19",

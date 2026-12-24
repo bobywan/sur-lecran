@@ -19,6 +19,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - run: npm run test:release
 
   # Tags vX.Y.Z and GitHub releases from the commit types merged into main (scripts/release.js).
   # Same workflow as ci, after it: one workflow per push on main (regles/node.md, règle 4).
