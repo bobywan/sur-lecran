@@ -30,6 +30,8 @@ Le bandeau apparaît en bas de l’écran sur iPhone et Android, tant que la pag
 
 `storageKey` change la clé de fermeture (par défaut `sur-lecran:dismissed`). `className` s’ajoute sur le bandeau. `onDismiss` est appelé au clic sur Fermer.
 
+`unstyled` retire tous les styles en ligne : le bandeau garde seulement les classes `sur-lecran-banner`, `sur-lecran-header`, `sur-lecran-title`, `sur-lecran-intro`, `sur-lecran-steps` et `sur-lecran-close`, que la page habille comme elle veut.
+
 ## Utiliser seulement l’objet
 
 ```ts

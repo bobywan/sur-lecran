@@ -12,6 +12,7 @@ export function HomeScreenBanner({
   onDismiss,
   storageKey = DEFAULT_STORAGE_KEY,
   className,
+  unstyled = false,
 }: HomeScreenBannerProps) {
   const [guide, setGuide] = useState<HomeScreenGuide | null>(null);
   const [dismissed, setDismissed] = useState(false);
@@ -29,16 +30,20 @@ export function HomeScreenBanner({
 
   if (!guide || !guide.shouldExplain || dismissed) return null;
 
+  // Sans styles en ligne, la page décide de l'apparence avec les classes sur-lecran-*.
+  const style = (ligne: CSSProperties) => (unstyled ? undefined : ligne);
+  const classe = className ? `sur-lecran-banner ${className}` : "sur-lecran-banner";
+
   return (
-    <aside className={className} style={bannerStyle} aria-label={guide.title}>
-      <div style={headerStyle}>
-        <h2 style={titleStyle}>{guide.title}</h2>
-        <button type="button" style={closeStyle} onClick={close}>
+    <aside className={classe} style={style(bannerStyle)} aria-label={guide.title}>
+      <div className="sur-lecran-header" style={style(headerStyle)}>
+        <h2 className="sur-lecran-title" style={style(titleStyle)}>{guide.title}</h2>
+        <button type="button" className="sur-lecran-close" style={style(closeStyle)} onClick={close}>
           Fermer
         </button>
       </div>
-      <p style={introStyle}>{guide.intro}</p>
-      <ol style={listStyle}>
+      <p className="sur-lecran-intro" style={style(introStyle)}>{guide.intro}</p>
+      <ol className="sur-lecran-steps" style={style(listStyle)}>
         {guide.steps.map((step) => (
           <li key={step.id}>{step.text}</li>
         ))}
