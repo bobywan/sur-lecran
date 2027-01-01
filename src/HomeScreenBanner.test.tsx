@@ -52,6 +52,19 @@ describe("HomeScreenBanner", () => {
   });
 });
 
+describe("HomeScreenBanner sans styles", () => {
+  it("n'écrit aucun style en ligne et pose les classes sur-lecran-*", async () => {
+    setUserAgent(IPHONE_SAFARI);
+    render(<HomeScreenBanner appName="MonApp" unstyled className="mon-bandeau" />);
+    const bandeau = await screen.findByRole("complementary", { name: "Ajouter MonApp à l’écran d’accueil" });
+    expect(bandeau.getAttribute("style")).toBeNull();
+    expect(bandeau.className).toBe("sur-lecran-banner mon-bandeau");
+    expect(screen.getByRole("heading").className).toBe("sur-lecran-title");
+    expect(screen.getByRole("button", { name: "Fermer" }).className).toBe("sur-lecran-close");
+    expect(bandeau.querySelector("ol")?.className).toBe("sur-lecran-steps");
+  });
+});
+
 function setUserAgent(userAgent: string): void {
   Object.defineProperty(window.navigator, "userAgent", {
     value: userAgent,

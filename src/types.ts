@@ -38,4 +38,6 @@ export type HomeScreenBannerProps = {
   onDismiss?: () => void;
   storageKey?: string;
   className?: string;
+  /** Sans styles en ligne : la page habille le bandeau avec les classes sur-lecran-*. */
+  unstyled?: boolean;
 };
